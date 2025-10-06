@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Thiệp cưới — [Tên Cô Dâu] & [Tên Chú Rể]</title>
+<meta name="description" content="Thiệp cưới online — chúc mừng và RSVP" />
+<style>
+  :root{
+    --bg:#fffaf6;
+    --card:#fff;
+    --accent:#c06c84;
+    --muted:#6b6b6b;
+    --shadow: 0 8px 30px rgba(15,15,15,0.12);
+    font-family: "Segoe UI", Roboto, system-ui, "Helvetica Neue", Arial;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    background: linear-gradient(180deg, #fffaf6 0%, #fff6f0 60%);
+    color:#222;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    padding:24px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    min-height:100vh;
+  }
+  .container{
+    width:100%;
+    max-width:980px;
+    background:var(--card);
+    border-radius:16px;
+    box-shadow:var(--shadow);
+    overflow:hidden;
+    display:grid;
+    grid-template-columns:1fr 420px;
+    gap:0;
+  }
+  @media (max-width:920px){
+    .container{grid-template-columns:1fr; padding-bottom:0}
+  }
+  /* Left: Main invite */
+  .hero{
+    padding:40px;
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+    position:relative;
+    min-height:520px;
+  }
+  .names{
+    display:flex;
+    gap:14px;
+    align-items:center;
+    flex-wrap:wrap;
+  }
+  .names .pair{
+    font-size:28px;
+    font-weight:700;
+    color:var(--accent);
+    letter-spacing:0.6px;
+  }
+  .date{
+    font-size:18px;
+    color:var(--muted);
+  }
+  .message{
+    margin-top:8px;
+    font-size:16px;
+    line-height:1.5;
+    color:#333;
+  }
+  .cover-img{
+    width:100%;
+    height:260px;
+    border-radius:12px;
+    overflow:hidden;
+    background:#eee;
+    display:block;
+    object-fit:cover;
+    margin-top:8px;
+  }
+  .details{
+    margin-top:12px;
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+  }
+  .chip{
+    background:rgba(240,240,240,0.9);
+    padding:10px 12px;
+    border-radius:10px;
+    font-size:14px;
+    display:flex;
+    gap:8px;
+    align-items:center;
+  }
+
+  /* Right: Controls and RSVP */
+  .side{
+    padding:28px;
+    border-left:1px solid rgba(0,0,0,0.04);
+    background:
+      linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,255,255,0.9));
+  }
+  @media (max-width:920px){ .side{border-left:none; border-top:1px solid rgba(0,0,0,0.04)} }
+  .play-music{
+    display:flex;
+    gap:10px;
+    align-items:center;
+  }
+  .btn{
+    background:var(--accent);
+    color:white;
+    border:none;
+    padding:10px 14px;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:600;
+    box-shadow:0 6px 18px rgba(192,108,132,0.18);
+  }
+  .btn.ghost{
+    background:transparent;
+    color:var(--accent);
+    border:1px solid rgba(192,108,132,0.12);
+    box-shadow:none;
+  }
+  .rsvp{
+    margin-top:18px;
+  }
+  label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+  input[type="text"], input[type="email"], textarea, select{
+    width:100%;
+    padding:10px 12px;
+    border-radius:8px;
+    border:1px solid #e6e6e6;
+    margin-bottom:12px;
+    font-size:14px;
+  }
+  .small{
+    font-size:13px;color:var(--muted);
+  }
+  .responses{
+    margin-top:12px;
+    max-height:160px;
+    overflow:auto;
+    border-radius:8px;
+    border:1px dashed rgba(0,0,0,0.04);
+    padding:8px;
+    background:linear-gradient(180deg, #fff, #fffaf6);
+  }
+  .resp-item{padding:8px;border-bottom:1px solid rgba(0,0,0,0.03); font-size:13px}
+  footer{padding:12px;text-align:center;color:var(--muted);font-size:13px;background:transparent}
+
+  /* fancy header */
+  .decor{
+    position:absolute;
+    right:24px;
+    top:24px;
+    font-size:12px;
+    color:rgba(0,0,0,0.08);
+    transform:rotate(12deg);
+    user-select:none;
+  }
+
+  /* utilities */
+  .row{display:flex;gap:10px;align-items:center}
+  .center{display:flex;align-items:center;justify-content:center}
+</style>
+</head>
+<body>
+  <div class="container" id="page">
+    <div class="hero">
+      <div class="decor">♥ Celebration</div>
+
+      <div style="display:flex;align-items:center;gap:16px;justify-content:space-between;flex-wrap:wrap">
+        <div>
+          <div class="names">
+            <div style="font-size:12px;color:var(--muted)">Chúng tôi trân trọng kính mời</div>
+            <div class="pair" id="namesText">[Tên Cô Dâu] & [Tên Chú Rể]</div>
+          </div>
+          <div class="date" id="dateText">Thứ 7, 01 Tháng 01, 2026 — 17:00</div>
+        </div>
+        <div style="text-align:right">
+          <div class="small">Địa điểm</div>
+          <div class="chip" id="venueText">Nhà hàng ABC, Hà Nội</div>
+        </div>
+      </div>
+
+      <img alt="cover" id="cover" class="cover-img" src="https://images.unsplash.com/photo-1517841905240-472988babdf9?h=800&q=80&auto=format&fit=crop&w=1400" />
+
+      <p class="message" id="messageText">
+        Chúng tôi rất hân hạnh được đón tiếp bạn trong ngày vui của chúng tôi.
+        Hãy đến chung vui và chia sẻ khoảnh khắc đáng nhớ.
+      </p>
+
+      <div class="details">
+        <div class="chip">Dress code: Trang trọng — màu pastel</div>
+        <div class="chip">Lễ: 16:00 — Tiệc: 18:00</div>
+        <div class="chip">Ghi chú: Vui lòng xác nhận trước 7 ngày.</div>
+      </div>
+
+      <div style="margin-top:auto;padding-top:8px;">
+        <button class="btn" id="downloadBtn">Tải xuống (in/PNG)</button>
+        <button class="btn ghost" id="shareBtn">Sao chép link thiệp</button>
+      </div>
+    </div>
+
+    <aside class="side">
+      <div class="play-music">
+        <button class="btn" id="musicToggle">▶ Bật nhạc</button>
+        <div class="small" style="flex:1">
+          Nhạc nền (tắt/bật để trình duyệt cho phép). Bạn có thể thay file nhạc trong mã.
+        </div>
+      </div>
+
+      <div class="rsvp">
+        <h3 style="margin:14px 0 6px 0">Xác nhận tham dự (RSVP)</h3>
+        <label for="r_name">Họ & tên</label>
+        <input id="r_name" type="text" placeholder="Ví dụ: Trần Văn A" />
+        <label for="r_email">Email (hoặc số điện thoại)</label>
+        <input id="r_email" type="email" placeholder="ban@example.com" />
+        <label for="r_count">Số khách</label>
+        <select id="r_count">
+          <option>1</option><option>2</option><option>3</option><option>4</option>
+        </select>
+        <label for="r_msg">Lời nhắn (tuỳ chọn)</label>
+        <textarea id="r_msg" rows="3" placeholder="Chúc mừng..."></textarea>
+
+        <div class="row" style="margin-top:8px">
+          <button class="btn" id="rsvpBtn">Gửi xác nhận</button>
+          <button class="btn ghost" id="emailBtn">Gửi qua email</button>
+        </div>
+
+        <div class="small" style="margin-top:10px">Danh sách đã xác nhận:</div>
+        <div class="responses" id="responses"></div>
+      </div>
+
+      <div style="margin-top:18px">
+        <div class="small">Bản đồ / chỉ đường</div>
+        <div class="chip" id="mapChip">
+          <a id="mapLink" href="#" target="_blank" style="color:inherit;text-decoration:none">Mở Google Maps</a>
+        </div>
+      </div>
+
+      <footer>
+        <div class="small">Thiệp tạo bởi Web — Tùy chỉnh nội dung và ảnh trong file index.html</div>
+      </footer>
+    </aside>
+  </div>
+
+<script>
+/* ========== CẤU HÌNH (chỉnh nhanh ở đây) ========== */
+const CONFIG = {
+  bride: "Võ Thị Trà My",
+  groom: "Trần Hải Đăng",
+  dateStr: "Thứ 7, 01 Tháng 11, 2025 — 17:00",
+  venue: "Nhà hàng Ba Lượng, Km 30",
+  message: "Chúng tôi rất hân hạnh được đón tiếp bạn trong ngày vui trọng đại. Kính mời bạn đến chung vui!",
+  coverImage: "https://images.unsplash.com/photo-1517841905240-472988babdf9?h=800&q=80&auto=format&fit=crop&w=1400",
+  musicSrc: "", // nếu bạn có file mp3 hosted thì dán link ở đây; để trống thì không bật auto
+  mapsQuery: "Nhà hàng Ba Lượng, Km 30"
+};
+/* ========== END CẤU HÌNH ========== */
+
+document.getElementById('namesText').textContent = `${CONFIG.bride} & ${CONFIG.groom}`;
+document.getElementById('dateText').textContent = CONFIG.dateStr;
+document.getElementById('venueText').textContent = CONFIG.venue;
+document.getElementById('messageText').textContent = CONFIG.message;
+document.getElementById('cover').src = CONFIG.coverImage;
+document.getElementById('mapLink').href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(CONFIG.mapsQuery)}`;
+
+/* Music */
+let audio = null;
+if (CONFIG.musicSrc){
+  audio = new Audio(CONFIG.musicSrc);
+  audio.loop = true;
+}
+const musicToggle = document.getElementById('musicToggle');
+musicToggle.addEventListener('click', ()=>{
+  if(!audio){
+    alert('Không có file nhạc. Thêm link mp3 vào biến CONFIG.musicSrc trong file.');
+    return;
+  }
+  if(audio.paused){ audio.play(); musicToggle.textContent='⏸ Tắt nhạc' }
+  else { audio.pause(); musicToggle.textContent='▶ Bật nhạc' }
+});
+
+/* RSVP handling — lưu localStorage */
+const responsesEl = document.getElementById('responses');
+function loadResponses(){
+  const raw = localStorage.getItem('wedding_responses_v1');
+  const arr = raw ? JSON.parse(raw) : [];
+  responsesEl.innerHTML = arr.map(r=>`<div class="resp-item"><strong>${escapeHtml(r.name)}</strong> — ${escapeHtml(r.email || '')} — <span style="color:var(--muted)">khách: ${r.count}</span><div style="font-size:13px;color:#333;margin-top:6px">${escapeHtml(r.msg||'')}</div></div>`).join('');
+}
+function saveResponse(obj){
+  const raw = localStorage.getItem('wedding_responses_v1');
+  const arr = raw ? JSON.parse(raw) : [];
+  arr.unshift({...obj, at: new Date().toISOString()});
+  localStorage.setItem('wedding_responses_v1', JSON.stringify(arr));
+  loadResponses();
+}
+loadResponses();
+
+document.getElementById('rsvpBtn').addEventListener('click', ()=>{
+  const name = document.getElementById('r_name').value.trim();
+  const email = document.getElementById('r_email').value.trim();
+  const count = document.getElementById('r_count').value;
+  const msg = document.getElementById('r_msg').value.trim();
+  if(!name){ alert('Vui lòng nhập tên.'); return; }
+  saveResponse({name, email, count, msg});
+  alert('Cảm ơn! Xác nhận đã được ghi nhận (lưu cục bộ). Bạn có thể gửi email để mình nhận được trực tiếp.');
+  document.getElementById('r_name').value=''; document.getElementById('r_email').value=''; document.getElementById('r_msg').value='';
+});
+
+/* Email button builds a mailto with prefilled content */
+document.getElementById('emailBtn').addEventListener('click', ()=>{
+  const name = document.getElementById('r_name').value.trim();
+  const email = document.getElementById('r_email').value.trim();
+  const count = document.getElementById('r_count').value;
+  const msg = document.getElementById('r_msg').value.trim();
+  if(!name){ alert('Vui lòng nhập tên trước khi gửi email.'); return; }
+  // chỉnh email người nhận ở đây:
+  const to = "youremail@example.com";
+  const subject = `RSVP: ${CONFIG.bride} & ${CONFIG.groom} — ${name}`;
+  const body = `Xin chào,\n\nTôi xin xác nhận tham dự:\n\nHọ và tên: ${name}\nEmail/Phone: ${email}\nSố khách: ${count}\nLời nhắn: ${msg}\n\nTrân trọng,\n${name}\n`;
+  const mailto = `mailto:${encodeURIComponent(to)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  window.location.href = mailto;
+});
+
+/* Share / copy link */
+document.getElementById('shareBtn').addEventListener('click', async ()=>{
+  const url = window.location.href;
+  try{
+    await navigator.clipboard.writeText(url);
+    alert('Link thiệp đã được sao chép: ' + url);
+  }catch(e){
+    prompt('Sao chép link thiệp:', url);
+  }
+});
+
+/* Download as PNG (basic) using browser print as fallback */
+document.getElementById('downloadBtn').addEventListener('click', ()=>{
+  // easiest reliable: open print dialog
+  window.print();
+});
+
+/* small helper */
+function escapeHtml(s){ return String(s||'').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+/* On first load: set music button label if audio exists */
+if(audio){ musicToggle.textContent = '▶ Bật nhạc' } else { musicToggle.textContent = '♪ (thêm nhạc)' }
+
+/* Optional: populate from URL params for quick sharing with custom names
+   e.g. index.html?bride=...&groom=... */
+(function applyParams(){
+  const params = new URLSearchParams(location.search);
+  if(params.get('bride')) document.getElementById('namesText').textContent = `${params.get('bride')} & ${params.get('groom')||''}`;
+  if(params.get('date')) document.getElementById('dateText').textContent = params.get('date');
+  if(params.get('venue')) document.getElementById('venueText').textContent = params.get('venue');
+})();
+</script>
+</body>
+</html>
